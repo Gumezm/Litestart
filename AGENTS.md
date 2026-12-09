@@ -115,7 +115,7 @@
 
 | 远程名 | 地址 | 用途 |
 | --- | --- | --- |
-| `origin` | `https://cnb.cool/Gumezm/nav.git` | 日常推送与拉取 |
+| `origin` | `https://cnb.cool/Gumezm/Blog/nav.git` | 日常推送与拉取 |
 | `github` | `git@github.com:Gumezm/Litestart.git` | 只读取上游，不推送 |
 
 **镜像流程**
@@ -130,7 +130,7 @@
 
 | 本地目录 | CNB 仓库 | GitHub 仓库 |
 | --- | --- | --- |
-| `D:/Code/Website/nav` | `Gumezm/nav` | `Gumezm/Litestart` |
+| `D:/Code/Website/nav` | `Gumezm/Blog/nav` | `Gumezm/Litestart` |
 | `D:/Code/Website/kijin` | `Gumezm/kijin` | `Gumezm/kijin` |
 | `D:/Code/Website/blog` | `Gumezm/www` | `Gumezm/gumezm.github.io` |
 | `D:/Code/Website/about` | `Gumezm/about` | `Gumezm/about` |
