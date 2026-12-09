@@ -26,8 +26,6 @@ desktop.ini
 *.swp
 *~
 
-# 项目约定
-AGENTS.md
 
 # WorkBuddy 工作区数据：全部只在本地
 .workbuddy/

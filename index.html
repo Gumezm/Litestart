@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="referrer" content="strict-origin">
     <!-- 首帧加载渲染设置 -->
-    <script src="early.js"></script>
+    <script src="early.js?v=1.9.2"></script>
     <!-- Material Design 3 配色引擎（material-color-utilities，IIFE 打包，暴露全局 MCU） -->
-    <script src="mcu.js"></script>
+    <script src="mcu.js?v=1.9.2" defer></script>
     <title data-i18n="pageTitle">Litestart</title>
     <meta name="description" content="可定制的浏览器类原生起始页-简洁无需多言" />
     <style>
@@ -3851,7 +3851,7 @@
     <div id="modal-about" class="modal-overlay">
       <div class="modal-dialog">
         <div class="modal-header" data-i18n="aboutTitle">关于 Litestart</div>
-        <p style="margin: 0; opacity: 0.7; font-size: 13px;" data-i18n="litever">版本 1.9.1 | 更新时间：2026-11-17</p>
+        <p style="margin: 0; opacity: 0.7; font-size: 13px;" data-i18n="litever">版本 1.9.2 | 更新时间：2026-12-09</p>
 
         <!-- 可用更新提示框 -->
         <div id="update-notice" class="update-notice" style="display: none;">
@@ -4034,6 +4034,6 @@
          会被该 overlay 的层叠上下文限制，压不过挂在 body 上的自定义下拉浮层。 -->
     <div class="icon-preset-panel" id="icon-preset-panel" role="listbox" aria-label="预置图标"></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=1.9.2" defer></script>
 </body>
 </html>

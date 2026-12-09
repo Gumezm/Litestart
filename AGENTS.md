@@ -99,11 +99,13 @@
 | `script.js` 五语种 `litever` | 含更新日期，日期取发布当天 |
 | `index.html` 页脚 `LiteStart x.y.z` | 一处 |
 | `index.html` 设置页版本行 | 与 `litever` 同格式 |
+| `index.html` 三处脚本 `src` 的 `?v=` 参数 | `early.js` / `mcu.js` / `script.js` 各一处 |
 
 替换时注意：
 
 - `index.html` 与 `script.js` 的 Logo `<path>` 数据里含形如 `1.8.1`、`1.8.2` 的绘图坐标，不能按版本号替换
 - 逐文件断言出现次数后再替换，避免误伤
+- `sw.js` 不含版本号，无需随版本替换；网页形态的缓存命中依赖脚本 URL 的 `?v=` 参数，漏改会导致旧脚本持续命中长缓存
 
 ## 推送与镜像
 
@@ -148,7 +150,8 @@ CNB 的 HTTPS 推送使用个人访问令牌，由 Windows 凭据管理器保存
 ## Git 操作约定
 
 - 改动文件后只执行 `git add`，不自动提交
-- 收到「commit」后才提交，收到「推送」后才推送
+- 收到「commit」后, 先询问版本号，让我输入 , 更新时间选用提交的时间，格式为"YYYY-MM-DD"
+- 得到版本号后，进行提交操作，收到「推送」后才推送
 - 缩写：`ga` = `git add`，`gc` = `git commit`，`gp` = `git push`
 - 适用范围：`D:/Code/Website` 下全部仓库
 
