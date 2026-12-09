@@ -1387,7 +1387,7 @@ async function loadWallpaperData() {
 
   try {
     const blob = await WallpaperDB.load();
-    if (!blob) return meta;
+    if (!blob) return null;   // blob 丢失时 meta 只有 type/source，没有可用地址
     return {
       type: meta.type,
       url: URL.createObjectURL(blob),
@@ -5939,7 +5939,7 @@ function onDrop(e) {
       const proxied = await requestSuggestFromProxy(engine, query);
       if (proxied) return proxied;
 
-      if (engine === 'baidu' || engine === 'bing') {
+      if (engine === 'baidu') {
         const response = await fetch(`https://suggestion.baidu.com/su?wd=${encodeURIComponent(query)}&p=3`);
         const buffer = await response.arrayBuffer();
         const decoder = new TextDecoder('gbk'); // 百度联想词通常返回 GBK 编码
@@ -5948,6 +5948,12 @@ function onDrop(e) {
         if (match && match[1]) {
           return match[1].split(',').map(item => item.replace(/^"|"$/g, '').trim()).filter(Boolean);
         }
+      } else if (engine === 'bing') {
+        const response = await fetch(`https://api.bing.com/qsonhs.aspx?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        // 与 background.js 同一套解析：Results 按分组嵌套，词条在 Suggests[].Txt
+        const results = (data && data.AS && data.AS.Results) || [];
+        return [...new Set(results.flatMap(r => ((r && r.Suggests) || []).map(s => s && s.Txt).filter(Boolean)))];
       } else if (engine === 'google') {
         const response = await fetch(`https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}`);
         const data = await response.json();
